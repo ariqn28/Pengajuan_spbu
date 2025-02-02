@@ -27,7 +27,7 @@ class HomeController extends Controller
 
     public function userHome()
     {
-        return view('home', ["msg" => "Hello! I am user"]);
+        return view('userHome', ["msg" => "Hello! I am user"]);
     }
 
     /**
@@ -48,6 +48,6 @@ class HomeController extends Controller
      */
     public function adminHome()
     {
-        return view('home', ["msg" => "Hello! I am admin"]);
+        return view('adminHome', ["msg" => "Hello! I am admin"]);
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth/login');
 });
 
 Auth::routes();
@@ -31,5 +32,12 @@ Route::middleware(['auth', 'user-role:editor'])->group(function () {
 });
 // Route Admin
 Route::middleware(['auth', 'user-role:admin'])->group(function () {
-    Route::get("/admin/home", [HomeController::class, 'adminHome'])->name("admin");
+    Route::get("/admin/home", [PengajuanController::class, 'index'])->name("admin");
 });
+
+Route::get('/pengjuan/{pengajuan_id}', [PengajuanController::class, 'getById']);
+Route::get('/formpengajuan', [PengajuanController::class, 'form'])->name('pengajuan.form');
+Route::get('/formpengajuanadmin', [PengajuanController::class, 'formAdmin'])->name('pengajuan.form');
+Route::get('/pengajuan/create', [PengajuanController::class, 'create'])->name('pengajuan.create');
+Route::post('/pengajuan/store', [PengajuanController::class, 'store'])->name('pengajuan.store');
+Route::post('/pengajuanadmin/store', [PengajuanController::class, 'storeAdmin'])->name('pengajuanadmin.store');

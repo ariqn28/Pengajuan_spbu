@@ -18,9 +18,9 @@ class CreateUserSeeder extends Seeder
         $users = [
             [
                 'name' => 'User',
-                'email' => 'user@cambotutorial.com',
+                'email' => 'user@gmail.com',
                 'role' => 0,
-                'password' => bcrypt('123456'),
+                'password' => bcrypt('12345678'),
             ],
             [
                 'name' => 'Editor',
@@ -30,9 +30,9 @@ class CreateUserSeeder extends Seeder
             ],
             [
                 'name' => 'Admin',
-                'email' => 'admin@cambotutorial.com',
+                'email' => 'admin@gmail.com',
                 'role' => 2,
-                'password' => bcrypt('123456'),
+                'password' => bcrypt('12345678'),
             ],
 
         ];
